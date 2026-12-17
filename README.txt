@@ -1,4 +1,4 @@
-﻿EnshroudedSense 2.4 — DualSense features of the PS5 version for Enshrouded on PC
+﻿EnshroudedSense 2.5 — DualSense features of the PS5 version for Enshrouded on PC
 by MeT1oR and Tianku
 
 [ English ]                                         [ Русский — ниже ]
@@ -28,7 +28,7 @@ by MeT1oR and Tianku
 ======================================================================
 
 1. Close the game.
-2. Run EnshroudedSense_Setup_2.4.exe.
+2. Run EnshroudedSense_Setup_2.5.exe.
    - If Windows says "Windows protected your PC", click "More info" >
      "Run anyway". The installer has no digital signature.
    - Windows asks for administrator rights: the game folder is usually
@@ -124,7 +124,7 @@ EnshroudedSense_Uninstall.exe in the game folder.
 ======================================================================
 
 1. Закройте игру.
-2. Запустите EnshroudedSense_Setup_2.4.exe.
+2. Запустите EnshroudedSense_Setup_2.5.exe.
    - Если Windows пишет «Система Windows защитила ваш компьютер», нажмите
      «Подробнее» > «Выполнить в любом случае». У установщика нет цифровой
      подписи.
