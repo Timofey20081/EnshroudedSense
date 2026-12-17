@@ -1,0 +1,58 @@
+name: Release
+# Rebuilds the mod from the source zip in the repo, checks the build against release/SHA256SUMS.txt
+# (zig 0.17.0 builds are reproducible apart from the PDB GUID/timestamp, compared with tools/compare_pe.py)
+# and puts the installer, the manual zip and README.txt into the "dualsense" release, removing older versions.
+on:
+  push:
+    branches: [main]
+    paths: ['EnshroudedSense-*-source.zip', 'EnshroudedSense-*-manual.zip', 'README.txt']
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: release
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      TAG: dualsense
+    steps:
+      - uses: actions/checkout@v4
+      - name: Version
+        id: v
+        run: |
+          src=$(ls EnshroudedSense-*-source.zip | sort -V | tail -1)
+          ver=${src#EnshroudedSense-}; ver=${ver%-source.zip}
+          echo "ver=$ver" >> "$GITHUB_OUTPUT"; echo "version $ver"
+      - name: Build
+        run: |
+          sudo apt-get install -y -q nsis > /dev/null
+          pip install -q ziglang==0.17.0 pefile
+          unzip -q "EnshroudedSense-${{ steps.v.outputs.ver }}-source.zip" -d /tmp/s
+          cd /tmp/s/EnshroudedSense
+          ZIG="python3 -m ziglang" sh build.sh
+          sh installer/build_installer.sh > /dev/null
+          ls -l build/*.dll installer/out
+      - name: Check against the manual zip
+        run: |
+          set -e
+          unzip -q "EnshroudedSense-${{ steps.v.outputs.ver }}-manual.zip" -d /tmp/m
+          for f in dinput8.dll xinput1_4.dll; do
+            python3 /tmp/s/EnshroudedSense/tools/compare_pe.py /tmp/s/EnshroudedSense/build/$f /tmp/m/*/$f
+          done
+      - name: Upload to the release
+        run: |
+          set -e
+          v=${{ steps.v.outputs.ver }}
+          setup=/tmp/s/EnshroudedSense/installer/out/EnshroudedSense_Setup_$v.exe
+          gh release upload "$TAG" "$setup" "EnshroudedSense-$v-manual.zip" README.txt --clobber
+          for a in $(gh release view "$TAG" --json assets -q '.assets[].name'); do
+            case "$a" in
+              EnshroudedSense_Setup_$v.exe|EnshroudedSense-$v-manual.zip|README.txt) ;;
+              EnshroudedSense_Setup_*|EnshroudedSense-*-manual.zip) gh release delete-asset "$TAG" "$a" -y ;;
+            esac
+          done
+          gh release view "$TAG" --json body -q .body > /tmp/body.md
+          sed -i -E "s/Version-[0-9.]+-/Version-$v-/; s/EnshroudedSense_Setup_[0-9.]+\.exe/EnshroudedSense_Setup_$v.exe/g" /tmp/body.md
+          gh release edit "$TAG" --notes-file /tmp/body.md
+          gh release view "$TAG" --json assets -q '.assets[]|"\(.name) \(.size)"'
