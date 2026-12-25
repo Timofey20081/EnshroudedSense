@@ -2,7 +2,7 @@
 
 ![Platform](https://img.shields.io/badge/Platform-Windows%2010%2F11%20(64--bit)-blue?logo=windows)
 ![Controller](https://img.shields.io/badge/Controller-DualSense%20%7C%20DualSense%20Edge-003791?logo=playstation)
-![Version](https://img.shields.io/badge/Version-2.5-brightgreen)
+![Version](https://img.shields.io/badge/Version-2.6-brightgreen)
 ![Languages](https://img.shields.io/badge/Installer-EN%20%7C%20RU-orange)
 
 **Brings Enshrouded's native PS5 DualSense features to PC** — adaptive triggers, HD haptics, controller speaker, lightbar, gyro aiming, and touchpad controls.
@@ -48,7 +48,7 @@
 
 #### Installation
 1. Close the game.
-2. Download and run **`EnshroudedSense_Setup_2.5.exe`** from [**Releases**](../../releases).
+2. Download and run **`EnshroudedSense_Setup_2.6.exe`** from [**Releases**](../../releases).
    * *If Windows SmartScreen shows **"Windows protected your PC"**, click **More info → Run anyway** (the installer is not digitally signed).*
    * *Administrator rights are requested because the game is usually located inside `Program Files`.*
 3. The installer automatically detects your Steam copy. For other launchers or custom paths, click **Browse** and select the folder containing `enshrouded.exe`.
@@ -74,6 +74,7 @@ All settings are stored in **`EnshroudedSense.ini`** inside your game folder (ge
 | :--- | :--- | :--- |
 | **Trigger strength** | `[Triggers] Strength` | Resistance strength in percent |
 | **Vibration strength** | `[Rumble] Scale`, `[Haptics] Gain` | Standard rumble & HD haptics intensity |
+| **Ground / footsteps only** | `[Haptics] SurfaceGain` | Default 2.0; lower it if the ground feels too strong, bow and staff are not affected |
 | **Gyro aiming** | `[Gyro] SensitivityX / SensitivityY`, `Mode` | `0` = off, `1` = while aiming, `2` = always |
 | **Lightbar** | `[Lightbar] Mode, Brightness` | Lighting behavior and brightness |
 | **Map drag speed** | `[Touchpad] MapDragSpeed` | Touchpad map panning sensitivity |
@@ -135,7 +136,7 @@ All settings are stored in **`EnshroudedSense.ini`** inside your game folder (ge
 
 #### Установка
 1. Закройте игру.
-2. Скачайте и запустите **`EnshroudedSense_Setup_2.5.exe`** из раздела [**Releases**](../../releases).
+2. Скачайте и запустите **`EnshroudedSense_Setup_2.6.exe`** из раздела [**Releases**](../../releases).
    * *Если Windows покажет окно **«Система Windows защитила ваш компьютер»**, нажмите **Подробнее → Выполнить в любом случае** (у установщика нет цифровой подписи).*
    * *Установщик запросит права администратора, так как папка игры обычно находится в `Program Files`.*
 3. Установщик сам найдёт игру в Steam. Если игра установлена в другом лаунчере или папке, нажмите **«Обзор...»** и укажите папку с `enshrouded.exe`.
@@ -161,6 +162,7 @@ All settings are stored in **`EnshroudedSense.ini`** inside your game folder (ge
 | :--- | :--- | :--- |
 | **Сила курков** | `[Triggers] Strength` | Сопротивление курков (в процентах) |
 | **Сила вибрации** | `[Rumble] Scale`, `[Haptics] Gain` | Интенсивность обычной и HD-вибрации |
+| **Только шаги / поверхность** | `[Haptics] SurfaceGain` | По умолчанию 2.0; уменьшите, если вибрация от земли слишком сильная, лук и посох не меняются |
 | **Гироскоп** | `[Gyro] SensitivityX / SensitivityY`, `Mode` | `0` — выкл, `1` — при прицеливании, `2` — всегда |
 | **Подсветка** | `[Lightbar] Mode, Brightness` | Режим работы и яркость световой панели |
 | **Скорость карты** | `[Touchpad] MapDragSpeed` | Чувствительность перемещения карты пальцем |

@@ -1,4 +1,4 @@
-﻿EnshroudedSense 2.5 — DualSense features of the PS5 version for Enshrouded on PC
+﻿EnshroudedSense 2.6 — DualSense features of the PS5 version for Enshrouded on PC
 by MeT1oR and Tianku
 
 [ English ]                                         [ Русский — ниже ]
@@ -28,7 +28,7 @@ by MeT1oR and Tianku
 ======================================================================
 
 1. Close the game.
-2. Run EnshroudedSense_Setup_2.5.exe.
+2. Run EnshroudedSense_Setup_2.6.exe.
    - If Windows says "Windows protected your PC", click "More info" >
      "Run anyway". The installer has no digital signature.
    - Windows asks for administrator rights: the game folder is usually
@@ -61,6 +61,7 @@ to get the default settings back.
 
   Trigger strength ............ [Triggers] Strength (percent)
   Vibration strength .......... [Rumble] Scale, [Haptics] Gain
+  Ground / footsteps only ..... [Haptics] SurfaceGain (default 2.0)
   Gyro ........................ [Gyro] SensitivityX / SensitivityY
                                 Mode: 0 off, 1 while aiming, 2 always
   Lightbar .................... [Lightbar] Mode, Brightness
@@ -124,7 +125,7 @@ EnshroudedSense_Uninstall.exe in the game folder.
 ======================================================================
 
 1. Закройте игру.
-2. Запустите EnshroudedSense_Setup_2.5.exe.
+2. Запустите EnshroudedSense_Setup_2.6.exe.
    - Если Windows пишет «Система Windows защитила ваш компьютер», нажмите
      «Подробнее» > «Выполнить в любом случае». У установщика нет цифровой
      подписи.
@@ -157,6 +158,7 @@ EnshroudedSense_Uninstall.exe in the game folder.
 
   Сила курков ................. [Triggers] Strength (в процентах)
   Сила вибрации ............... [Rumble] Scale, [Haptics] Gain
+  Только шаги / поверхность ... [Haptics] SurfaceGain (по умолчанию 2.0)
   Гироскоп .................... [Gyro] SensitivityX / SensitivityY
                                 Mode: 0 выкл, 1 при прицеливании, 2 всегда
   Подсветка ................... [Lightbar] Mode, Brightness
